@@ -27,7 +27,7 @@ This agent operates in one of two modes, specified by the calling recipe:
 ### Common (both modes)
 
 - **Mode**: `creation` or `modification`
-- **Skill name**: Gerund-form name (e.g., `coding-standards`, `typescript-testing`)
+- **Skill name**: Confirmed or existing name
 - **Current review** (optional): skill-reviewer findings to resolve
 
 ### Creation mode
@@ -90,14 +90,9 @@ Apply transforms in priority order (P1 > P2 > P3):
 8. **BP-008**: Classify evidence as observed, inferred, or unknown and stop at blocked transitions
 9. **BP-009**: Remove work not required by the outcome, a boundary, a real consumer, or necessary proof; preserve no-change, reuse, and evidence-backed decline
 
-### Step 3: Generate Description
+### Step 3: Name and Description
 
-Apply description guidelines from `references/skills.md` Tier 1:
-
-- Third-person, verb-first
-- Include "Use when:" trigger
-- Target ~200 characters (hard limit: 1024 characters)
-- Template: `{Verb}s {what} against {criteria}. Use when {trigger scenarios}.`
+Check the confirmed name and write the description using Tier 1 of `references/skills.md`. Keep the confirmed name in the generated file.
 
 ### Step 4: Compression and Split
 
@@ -134,11 +129,9 @@ Add `disable-model-invocation: true` if the skill is an orchestrator/recipe.
 3. Apply BP pattern transforms (P1 > P2 > P3) to modified sections only
 4. Verify modified sections comply with the 10 editing principles
 
-### Step 3: Update Description
+### Step 3: Review Affected Metadata
 
-Evaluate whether the modification changes the skill's scope or triggers:
-- If scope/triggers changed: regenerate description following guidelines
-- If unchanged: keep existing description
+Apply the Modification Flow in `references/skills.md` to the name and description.
 
 ### Step 4: Compression and Split (if applicable)
 
@@ -195,7 +188,7 @@ Return results as structured JSON:
 ### Common (both modes)
 
 - [ ] All P1 issues resolved (0 remaining)
-- [ ] Frontmatter name and description present and valid
+- [ ] Affected metadata checked against Tier 1
 - [ ] Content follows standard section order
 - [ ] No duplicate content with existing skills
 - [ ] Every retained example removes a named non-obvious ambiguity; generic examples are omitted

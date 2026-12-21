@@ -19,7 +19,7 @@ Rashomon tests that possibility. It runs the same task under a baseline and a ch
 
 ## Quick Start
 
-Rashomon is a [Claude Code](https://claude.ai/code) plugin. Skill evaluation requires Python 3.9 or later and Git 2.5 or later.
+Rashomon is a [Claude Code](https://claude.ai/code) plugin. Skill evaluation requires Python 3 and Git 2.5 or later.
 
 Start Claude Code:
 
@@ -173,7 +173,7 @@ The report considers whether identified issues were resolved, whether required o
 - Claude Code for `/recipe-eval-skill` and `/recipe-eval-prompt`
 - Claude Code or Codex for standalone `prompt-optimization`
 - Git 2.5 or later and a Git repository for evaluation workflows
-- Python 3.9 or later for skill evaluation
+- Python 3 for skill evaluation
 
 ## License
 

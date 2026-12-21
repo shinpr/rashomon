@@ -64,29 +64,15 @@ Before splitting content:
 
 References retain content that passes the same necessity test.
 
-### Tier 1: Metadata (description)
+### Tier 1: Name and Description
 
-Loaded at startup for ALL skills. Shared 15,000-character budget across all loaded skills.
+**Name** (up to 64 lowercase letters, digits and hyphens)
 
-**Core principle**: The description supplies the evidence used to select a skill. It must express the user intent and project-specific value that distinguish this skill from baseline model knowledge; it is not a human-oriented table of contents.
+Name the primary work the skill supports. Infer the task from the name alone, then compare it with the intended scope. Flag a name if it leaves the task unidentified, suggests different work, or fails to distinguish a relevant neighboring skill with a different responsibility. Cite the missing or misleading distinction. Keep a name that identifies the work regardless of grammatical form.
 
-**Requirements**:
-- Third-person, verb-first: "Evaluates X against Y" (NOT "This skill evaluates...")
-- Focus on user intent, not implementation: describe what the user is trying to achieve, not the skill's internal mechanics
-- Include a "Use when:" trigger using the actual phrases callers use
-- Explicitly list contexts where the skill applies, including cases where the user does not name the domain directly
-- Target ~200 characters (hard limit: 1024)
-- Template: `{Verb}s {what} using {project-specific criteria/patterns}. Use when {user phrases that trigger this skill}.`
+**Description** (target ~200 characters, maximum 1024)
 
-**Description quality checklist**:
-- [ ] Contains project-specific terms, entities, or decision rules that differentiate from general LLM knowledge
-- [ ] Uses phrases the team actually says when requesting this kind of work
-- [ ] Focuses on user intent and caller situations rather than skill internals
-- [ ] A skill covering only general knowledge that the LLM already knows indicates the skill needs project-specific content, or is unnecessary
-
-**Name field**:
-- Max 64 characters, lowercase letters/numbers/hyphens only
-- Gerund form preferred
+Describe what the skill contributes and when a caller needs it, including decisions that arise during execution. Cover distinct uses even when the request omits domain terminology. Include implementation details only when they determine applicability.
 
 ### Tier 2: SKILL.md Body
 
@@ -155,7 +141,7 @@ Loaded on-demand during execution, only when the agent reaches the relevant step
    - Over-optimization: Excessive constraints or generated obligations; content above the 250-line target without completed compression
    - Lost expertise: Domain knowledge compressed away in structured content
    - Clarity trade-off: Structure obscures main point
-   - Description quality: Apply Tier 1 description quality checklist
+   - Selection: Apply Tier 1 to the name and description separately.
 6. Assign grade
 
 ### Review Modes
@@ -173,12 +159,12 @@ Loaded on-demand during execution, only when the agent reaches the relevant step
 
 1. **Analyze**: Classify content (definitions, patterns, processes, criteria, examples). Detect BP issues. Estimate size.
 2. **Generate**: Apply transforms P1 → P2 → P3. Structure per standard section order. Balance work proportionality and clarity.
-3. **Description**: Generate per Tier 1 requirements. Use template: `{Verb}s {what} using {project-specific criteria/patterns}. Use when {user phrases}.` Apply description quality checklist.
+3. **Selection**: Choose the name and write the description using Tier 1.
 4. **Compression and split**: Apply the compression budget first. If content still exceeds 400 lines, extract only conditional detail to `references/`. Above 250 lines, retain only sections whose removal would change a non-baseline decision, required boundary, consumer contract, or observed recurring failure.
 
 ### Modification Flow
 
 1. **Analyze**: Parse existing SKILL.md. Identify affected sections. Note existing issues relevant to modification.
 2. **Modify**: Change only affected sections. Preserve unaffected sections verbatim. Apply BP transforms to modified sections only.
-3. **Description**: Re-evaluate if scope/triggers changed. Keep existing if unchanged.
+3. **Selection**: Apply Tier 1 when reviewing metadata or changing scope. Preserve existing names used by callers unless the requested change includes renaming.
 4. **Compression and split**: Apply the compression budget to changed content before extracting conditional detail over 400 lines.

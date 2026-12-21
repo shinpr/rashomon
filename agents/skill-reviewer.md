@@ -59,11 +59,7 @@ For each principle, determine:
 
 Evaluate against 3-tier disclosure requirements from `references/skills.md`:
 
-- **Tier 1**: Apply the description quality checklist from `references/skills.md` Tier 1 section:
-  - Contains project-specific terms that differentiate from general LLM knowledge
-  - Uses phrases users actually say when requesting this work
-  - Focuses on user intent, not skill internals
-  - A description consisting only of general concepts (e.g., "classify errors, fail fast") without project-specific anchors fails Tier 1
+- **Tier 1**: Apply the name and description checks in `references/skills.md` separately. A clear description cannot resolve a finding about the name alone.
 - **Tier 2**: SKILL.md body under 500 lines (target: 250); each section retained above the target passes the necessity test; first-screen test, standard section order, and conditional guards pass
 - **Tier 3**: Compression precedes splitting; references are necessary conditional detail, one level deep, with no nested reference chains
 
@@ -82,7 +78,7 @@ Evaluate against 3-tier disclosure requirements from `references/skills.md`:
 | Work generation | Findings or possibilities become unsupported artifacts, tests, gates, or decisions | Flag obligations to decline or remove |
 | Lost expertise | Domain-specific nuance missing from structured content | Flag sections needing restoration |
 | Clarity trade-off | Structure obscures main point | Flag sections to streamline |
-| Description quality | Frontmatter description violates trigger guidelines | Provide corrected description |
+| Selection | Tier 1 finding | Identify the affected field and the distinction the correction restores |
 
 For each named balance check, record pass or blocked and quote the content evidence. A blocked balance check references one finding and prevents grade A.
 
