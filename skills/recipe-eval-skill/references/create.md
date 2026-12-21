@@ -66,7 +66,7 @@ Present these questions as plain text and wait for the user's response:
 
 ### Round 5: Confirm Name and Structure
 
-1. Derive skill name in gerund/noun form (e.g., `coding-standards`, `typescript-rules`)
+1. Choose a name from the agreed scope using Tier 1 in the `prompt-optimization` skill’s `references/skills.md`.
 2. Estimate size based on collected content volume
 3. Present name and structure to user. Use AskUserQuestion for confirmation.
 
@@ -82,7 +82,6 @@ prompt: |
   Existing generated content: {current full SKILL.md and references on repair, or "None"}
   Raw knowledge: {content from Round 4}
   Trigger scenarios: {scenarios from Round 3}
-  User phrases: {non-held-out team phrases from Round 3}
   Scope: {coverage and boundaries from Round 3}
   Decision criteria: {rules from Round 4}
   Practical artifacts: {files, failures, PRs from Round 4, if provided}

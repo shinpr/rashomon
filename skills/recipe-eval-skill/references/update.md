@@ -73,7 +73,6 @@ prompt: |
   {for each file in content base references/: filename and content}
   {if no references exist: "No reference files"}
   Modification request: {user's change description from Step 2}
-  User phrases for description: {non-held-out phrases from Round 2}
   Current review: {review selected for this iteration}
 ```
 
