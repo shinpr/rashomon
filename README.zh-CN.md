@@ -19,7 +19,7 @@ Rashomon 就是用来验证这种可能性的。它让基线版本和修改后�
 
 ## 快速开始
 
-Rashomon 是一个 [Claude Code](https://claude.ai/code) 插件。Skill 评估需要 Python 3.9 或更高版本，以及 Git 2.5 或更高版本。
+Rashomon 是一个 [Claude Code](https://claude.ai/code) 插件。Skill 评估需要 Python 3，以及 Git 2.5 或更高版本。
 
 启动 Claude Code：
 
@@ -175,7 +175,7 @@ Codex 插件只包含 `prompt-optimization`。`/recipe-eval-skill` 和 `/recipe-
 - 使用 `/recipe-eval-skill` 和 `/recipe-eval-prompt` 需要 Claude Code
 - 单独使用 `prompt-optimization` 需要 Claude Code 或 Codex
 - 评估流程需要 Git 2.5 或更高版本和一个 Git 仓库
-- Skill 评估需要 Python 3.9 或更高版本
+- Skill 评估需要 Python 3
 
 ## 许可证
 
