@@ -123,7 +123,7 @@ You can also evaluate a prompt stored in a file:
 
 ### Use prompt optimization on its own
 
-You do not need to run a paired evaluation every time you create or revise a prompt or skill. After installing the plugin, Claude Code or Codex may use `prompt-optimization` when it is relevant to the task. To make sure its principles are used, invoke it explicitly:
+You do not need to run a paired evaluation every time you create or revise a prompt or skill. After installing the plugin, Claude Code, Codex, or Antigravity CLI may use `prompt-optimization` when it is relevant to the task. To make sure its principles are used, invoke it explicitly:
 
 Claude Code:
 
@@ -140,16 +140,22 @@ $rashomon:prompt-optimization Create or review this prompt or skill
 `prompt-optimization` does not run paired trials. Use the full evaluation workflow when you need to verify the result through execution.
 
 <details>
-<summary>Install prompt optimization for Codex</summary>
+<summary>Install prompt optimization for Codex or Antigravity CLI</summary>
 
-Add the marketplace and install the plugin:
+Codex
 
 ```bash
 codex plugin marketplace add shinpr/rashomon
 codex plugin add rashomon@rashomon
 ```
 
-The Codex plugin includes `prompt-optimization` only. Rashomon's `/recipe-eval-skill` and `/recipe-eval-prompt` workflows remain available only in Claude Code.
+Antigravity CLI
+
+```bash
+agy plugin install https://github.com/shinpr/rashomon/tree/main/plugins/rashomon
+```
+
+Both plugins include `prompt-optimization` only. Rashomon's `/recipe-eval-skill` and `/recipe-eval-prompt` workflows remain available only in Claude Code.
 
 </details>
 
@@ -171,7 +177,7 @@ The report considers whether identified issues were resolved, whether required o
 ## Requirements
 
 - Claude Code for `/recipe-eval-skill` and `/recipe-eval-prompt`
-- Claude Code or Codex for standalone `prompt-optimization`
+- Claude Code, Codex, or Antigravity CLI for standalone `prompt-optimization`
 - Git 2.5 or later and a Git repository for evaluation workflows
 - Python 3 for skill evaluation
 
